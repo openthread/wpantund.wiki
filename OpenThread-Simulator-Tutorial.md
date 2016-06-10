@@ -1,6 +1,3 @@
-`wpantund`+OpenThread Simulator Tutorial
-========================================
-
 This tutorial will walk you through the steps of using `wpantund` to give
 your Linux or OS X based host an IPv6 interface on the simulated OpenThread
 network.
