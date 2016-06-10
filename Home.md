@@ -1,6 +1,3 @@
-`wpantund` wiki
-===============
-
 Welcome to the wpantund wiki!
 
 ## General Information ##
