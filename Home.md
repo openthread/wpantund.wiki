@@ -10,6 +10,10 @@ Welcome to the wpantund wiki!
 * [Contributing to `wpantund`](https://github.com/openthread/wpantund/blob/master/CONTRIBUTING.md#contributing-to-wpantund)
 * [Roadmap and TODO](https://github.com/openthread/wpantund/blob/master/TODO.md#todo-list)
 
+## Tutorials ##
+
+* [OpenThread Simulator Tutorial](OpenThread-Simulator-Tutorial)
+
 ## Protocol Documentation ##
 
 * [`wpantund` D-Bus Protocol](https://github.com/openthread/wpantund/blob/master/doc/wpan-dbus-protocol.md#wpantund-dbus-protocol-v1)
