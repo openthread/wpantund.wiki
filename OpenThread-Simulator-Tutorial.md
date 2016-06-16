@@ -34,7 +34,7 @@ tutorial is based on commit [`0a65eca0a`][2])
 Go ahead and bootstrap and configure:
 
     $ ./bootstrap
-    $ ./configure --disable-tests
+    $ ./configure --enable-ncp --enable-cli --disable-docs --disable-tests --with-examples=posix
     checking build system type... x86_64-apple-darwin15.5.0
     checking host system type... x86_64-apple-darwin15.5.0
     checking target system type... x86_64-apple-darwin15.5.0
@@ -74,6 +74,9 @@ Go ahead and bootstrap and configure:
       C++ Compile flags                         : -g -O2 -Wall
       Link flags                                :  
       Link libraries                            : 
+      OpenThread CLI support                    : yes
+      OpenThread NCP support                    : yes
+      OpenThread examples                       : posix
 
     $
 
@@ -162,13 +165,17 @@ Let's go ahead and set up a new network with the following credentials:
 
 *   Network Name: `wpantund-test`
 *   X-PAN-ID: `DEBA7AB1E5EAF00D`
-*   PAN-ID: `0x0539`
 *   Channel: 14
 *   Master Key: `00112233445566778899AABBCCDDEEFF`
 
-    > networkname wpantund-test Done extpanid DEBA7AB1E5EAF00D Done panid
-    > 0539 Done channel 14 Done masterkey 00112233445566778899AABBCCDDEEFF
-    > Done
+    > networkname wpantund-test
+    Done
+    > extpanid DEBA7AB1E5EAF00D
+    Done
+    > channel 14
+    Done
+    > masterkey 00112233445566778899AABBCCDDEEFF
+    Done
 
 Now we go ahead and attach:
 
@@ -181,6 +188,7 @@ If we *immediately* try to check the state, we will notice that we are
     > state
     detached
     Done
+    >
 
 However, if we wait a few moments and try again, we will see that we are
 now the leader:
@@ -188,6 +196,22 @@ now the leader:
     > state
     leader
     Done
+    >
+
+To get out IPv6 addresses, we use the `ipaddr` command:
+
+    > ipaddr
+    fdde:ba7a:b1e5:0:0:ff:fe00:0
+    fe80:0:0:0:0:ff:fe00:0
+    fdde:ba7a:b1e5:0:558:f56b:d688:799
+    fe80:0:0:0:f3d9:2a82:c8d8:fe43
+    Done
+    > 
+
+As you can see, there are two link-local addresses and two mesh-local
+addresses. For the purposes of this tutorial, we are going to use the
+address `fdde:ba7a:b1e5:0:0:ff:fe00:0` to communicate with this
+virtual device, so keep that address in mind.
 
 ### Starting `wpantund` ###
 
@@ -342,7 +366,7 @@ A quick `status` check yields more information now:
         "Network:XPANID" => 0xDEBA7AB1E5EAF00D
         "Network:PANID" => 0x0539
         "IPv6:LinkLocalAddress" => "fe80::e0b3:5405:90b0:fd87"
-        "IPv6:MeshLocalAddress" => "fdde:ba7a:b1e5::558:f56b:d688:799"
+        "IPv6:MeshLocalAddress" => "fdde:ba7a:b1e5::bb1:ebd6:ad10:f33"
         "IPv6:MeshLocalPrefix" => "fdde:ba7a:b1e5::/64"
     ]
 
@@ -350,7 +374,22 @@ A quick `status` check yields more information now:
 
 We can now quit `wpanctl` and try pinging the `cli` instance.
 
-*To be continued...*
+    wpanctl:utun6> quit
+    
+    $ ping6 fdde:ba7a:b1e5:0:0:ff:fe00:0
+    PING6(56=40+8+8 bytes) fdde:ba7a:b1e5::bb1:ebd6:ad10:f33 --> fdde:ba7a:b1e5::ff:fe00:0
+    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=0 hlim=64 time=0.536 ms
+    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=1 hlim=64 time=0.634 ms
+    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=2 hlim=64 time=0.584 ms
+    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=3 hlim=64 time=0.603 ms
+    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=4 hlim=64 time=0.616 ms
+    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=5 hlim=64 time=0.561 ms
+    ^C
+    --- fdde:ba7a:b1e5:0:0:ff:fe00:0 ping6 statistics ---
+    6 packets transmitted, 6 packets received, 0.0% packet loss
+    round-trip min/avg/max/std-dev = 0.536/0.589/0.634/0.033 ms
+
+
 
 [1]: https://github.com/openthread/wpantund/blob/master/INSTALL.md#wpantund-installation-guide
 [2]: https://github.com/openthread/openthread/tree/0a65eca0ab0584f2ef981797c70c6e60d7c513cf
