@@ -17,7 +17,7 @@ In order to follow this tutorial, you will need:
 
 Once you have all of the prerequisites, go ahead and check out a fresh copy
 of OpenThread from <https://github.com/openthread/openthread>. (This
-tutorial is based on commit [`0a65eca0a`][2])
+tutorial is based on commit [`8590a067`][2])
 
     $ git clone https://github.com/openthread/openthread.git
     Cloning into 'openthread'...
@@ -391,4 +391,4 @@ We can now quit `wpanctl` and try pinging the `cli` instance.
 
 
 [1]: https://github.com/openthread/wpantund/blob/master/INSTALL.md#wpantund-installation-guide
-[2]: https://github.com/openthread/openthread/tree/0a65eca0ab0584f2ef981797c70c6e60d7c513cf
+[2]: https://github.com/openthread/openthread/tree/8590a067e561f98365529116f765f01cc3d8bbd9
