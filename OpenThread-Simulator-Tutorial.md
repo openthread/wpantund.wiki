@@ -168,15 +168,17 @@ Let's go ahead and set up a new network with the following credentials:
 * Channel: 14
 * Master Key: `00112233445566778899AABBCCDDEEFF`
 
-    > networkname wpantund-test
-    Done
-    > extpanid DEBA7AB1E5EAF00D
-    Done
-    > channel 14
-    Done
-    > masterkey 00112233445566778899AABBCCDDEEFF
-    Done
-    >
+&nbsp;<!--Required for technical reasons-->
+
+	> networkname wpantund-test
+	Done
+	> extpanid DEBA7AB1E5EAF00D
+	Done
+	> channel 14
+	Done
+	> masterkey 00112233445566778899AABBCCDDEEFF
+	Done
+	>
 
 Now we go ahead and attach:
 
