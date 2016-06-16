@@ -163,10 +163,10 @@ disposal:
 
 Let's go ahead and set up a new network with the following credentials:
 
-*   Network Name: `wpantund-test`
-*   X-PAN-ID: `DEBA7AB1E5EAF00D`
-*   Channel: 14
-*   Master Key: `00112233445566778899AABBCCDDEEFF`
+* Network Name: `wpantund-test`
+* X-PAN-ID: `DEBA7AB1E5EAF00D`
+* Channel: 14
+* Master Key: `00112233445566778899AABBCCDDEEFF`
 
     > networkname wpantund-test
     Done
@@ -176,11 +176,13 @@ Let's go ahead and set up a new network with the following credentials:
     Done
     > masterkey 00112233445566778899AABBCCDDEEFF
     Done
+    >
 
 Now we go ahead and attach:
 
     > start
     Done
+    >
 
 If we *immediately* try to check the state, we will notice that we are
 `detached`:
@@ -236,13 +238,10 @@ following:
     Jun 10 13:38:28  wpantund[95251] <Notice>: Driver is running "0.07.00 (0.07.00-3-gc0ffa2a; Jun 10 2016 13:15:23)"
     Jun 10 13:38:28  wpantund[95251] <Notice>: Finished initializing NCP
 
-Ultimately, the output details may differ a bit, but as long as you see
+Note that the output details may differ a bit, but as long as you see
 `Finished initializing NCP` at the end then you are in a good state.
 
 ### Using `wpanctl` to join the network ###
-
-**NOTE**: There are currently some bugs in the OpenThread NCP that prevent
-this section from behaving exactly as described.
 
 In the previous command, we started `wpantund`, which is in charge of
 managing the network interface named `utun6`. However, that network
