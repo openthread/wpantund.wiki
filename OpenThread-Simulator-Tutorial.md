@@ -265,7 +265,7 @@ complete this tutorial without it by prefixing every command with `sudo
 Open the third terminal window and start `wpanctl` for the interface
 `utun6`:
 
-    $ sudo /Users/rquattle/homebrew/bin/wpanctl -I utun6
+    $ sudo /usr/local/bin/wpanctl -I utun6
     wpanctl:utun6>
 
 You are how at the `wpanctl` prompt. You can type `help` to get a list of
