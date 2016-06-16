@@ -168,7 +168,7 @@ Let's go ahead and set up a new network with the following credentials:
 * Channel: 14
 * Master Key: `00112233445566778899AABBCCDDEEFF`
 
-&nbsp;<!--Required for technical reasons-->
+&nbsp;
 
 	> networkname wpantund-test
 	Done
