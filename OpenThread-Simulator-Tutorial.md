@@ -17,7 +17,7 @@ In order to follow this tutorial, you will need:
 
 Once you have all of the prerequisites, go ahead and check out a fresh copy
 of OpenThread from <https://github.com/openthread/openthread>. (This
-tutorial is based on commit [`8590a067`][2])
+tutorial is based on commit [`a403e414`][2])
 
     $ git clone https://github.com/openthread/openthread.git
     Cloning into 'openthread'...
@@ -121,7 +121,7 @@ with `wpanctl` and `ping6`.
 In the first window, from the openthread source directory, go ahead and
 start the `cli` instance:
 
-    $ examples/posix/app/cli/soc 1
+    $ examples/posix/app/cli/ot-cli 1
 
     >
 
@@ -214,7 +214,7 @@ To get out IPv6 addresses, we use the `ipaddr` command:
 
 As you can see, there are two link-local addresses and two mesh-local
 addresses. For the purposes of this tutorial, we are going to use the
-address `fdde:ba7a:b1e5:0:0:ff:fe00:0` to communicate with this
+address `fdde:ba7a:b1e5:0:558:f56b:d688:799` to communicate with this
 virtual device, so keep that address in mind.
 
 ### Starting `wpantund` ###
@@ -223,17 +223,17 @@ Open up the second terminal window and go to the `openthread` directory we
 have already set up. We can now start `wpantund` with a command like the
 following:
 
-    $ sudo /usr/local/sbin/wpantund -o Config:NCP:SocketPath "system:examples/posix/app/ncp/ncp 2" -o SyslogMask " -info" -o Config:TUN:InterfaceName utun6
+    $ sudo /usr/local/sbin/wpantund -o Config:NCP:SocketPath "system:examples/posix/app/ncp/ot-ncp 2" -o SyslogMask " -info" -o Config:TUN:InterfaceName utun6
     Jun 10 13:38:28  wpantund[95251] <Notice>: Starting wpantund 0.07.00 (Jun 10 2016 13:15:23) . . .
     Jun 10 13:38:28  wpantund[95251] <Notice>:  SOURCE_VERSION = 0.07.00
     Jun 10 13:38:28  wpantund[95251] <Notice>:  BUILD_VERSION = 0.07.00-3-gc0ffa2a
     Jun 10 13:38:28  wpantund[95251] <Info>: Reading configuration from "/usr/local/etc/wpantund.conf" . . .
     Jun 10 13:38:28  wpantund[95251] <Notice>: Configuration file "/usr/local/etc/wpantund.conf" read.
-    Jun 10 13:38:28  wpantund[95251] <Info>: set-config-param: "Config:NCP:SocketPath" = "system:examples/posix/app/ncp/ncp 2"
+    Jun 10 13:38:28  wpantund[95251] <Info>: set-config-param: "Config:NCP:SocketPath" = "system:examples/posix/app/ncp/ot-ncp 2"
     Jun 10 13:38:28  wpantund[95251] <Info>: set-config-param: "Daemon:SyslogMask" = " -info"
     Jun 10 13:38:28  wpantund[95401] <Info>: set-config-param: "Config:TUN:InterfaceName" = "utun6"
     Jun 10 13:38:28  wpantund[95251] <Notice>: Ready. Using DBUS bus ":1.17"
-    Jun 10 13:38:28  wpantund[95253] <Notice>: About to exec "examples/posix/app/ncp/ncp 2"
+    Jun 10 13:38:28  wpantund[95253] <Notice>: About to exec "examples/posix/app/ncp/ot-ncp 2"
     Jun 10 13:38:28  wpantund[95251] <Notice>: Running as root without dropping privileges!
     Jun 10 13:38:28  wpantund[95251] <Notice>: State change: "uninitialized" -> "offline"
     Jun 10 13:38:28  wpantund[95251] <Notice>: NCP is running "OPENTHREAD/g0a65eca; Jun 10 2016 13:06:20"
@@ -377,20 +377,20 @@ We can now quit `wpanctl` and try pinging the `cli` instance.
 
     wpanctl:utun6> quit
     
-    $ ping6 fdde:ba7a:b1e5:0:0:ff:fe00:0
-    PING6(56=40+8+8 bytes) fdde:ba7a:b1e5::bb1:ebd6:ad10:f33 --> fdde:ba7a:b1e5::ff:fe00:0
-    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=0 hlim=64 time=0.536 ms
-    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=1 hlim=64 time=0.634 ms
-    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=2 hlim=64 time=0.584 ms
-    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=3 hlim=64 time=0.603 ms
-    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=4 hlim=64 time=0.616 ms
-    16 bytes from fdde:ba7a:b1e5::ff:fe00:0, icmp_seq=5 hlim=64 time=0.561 ms
+    $ ping6 fdde:ba7a:b1e5:0:558:f56b:d688:799
+    PING6(56=40+8+8 bytes) fdde:ba7a:b1e5::bb1:ebd6:ad10:f33 --> fdde:ba7a:b1e5:0:558:f56b:d688:799
+    16 bytes from fdde:ba7a:b1e5:0:558:f56b:d688:799, icmp_seq=0 hlim=64 time=0.536 ms
+    16 bytes from fdde:ba7a:b1e5:0:558:f56b:d688:799, icmp_seq=1 hlim=64 time=0.634 ms
+    16 bytes from fdde:ba7a:b1e5:0:558:f56b:d688:799, icmp_seq=2 hlim=64 time=0.584 ms
+    16 bytes from fdde:ba7a:b1e5:0:558:f56b:d688:799, icmp_seq=3 hlim=64 time=0.603 ms
+    16 bytes from fdde:ba7a:b1e5:0:558:f56b:d688:799, icmp_seq=4 hlim=64 time=0.616 ms
+    16 bytes from fdde:ba7a:b1e5:0:558:f56b:d688:799, icmp_seq=5 hlim=64 time=0.561 ms
     ^C
-    --- fdde:ba7a:b1e5:0:0:ff:fe00:0 ping6 statistics ---
+    --- fdde:ba7a:b1e5:0:558:f56b:d688:799 ping6 statistics ---
     6 packets transmitted, 6 packets received, 0.0% packet loss
     round-trip min/avg/max/std-dev = 0.536/0.589/0.634/0.033 ms
 
 
 
 [1]: https://github.com/openthread/wpantund/blob/master/INSTALL.md#wpantund-installation-guide
-[2]: https://github.com/openthread/openthread/tree/8590a067e561f98365529116f765f01cc3d8bbd9
+[2]: https://github.com/openthread/openthread/tree/a403e41455cf22cdc73de92534378e1e65ef3cc9
