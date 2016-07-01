@@ -121,7 +121,7 @@ with `wpanctl` and `ping6`.
 In the first window, from the openthread source directory, go ahead and
 start the `cli` instance:
 
-    $ examples/posix/app/cli/ot-cli 1
+    $ examples/apps/cli/ot-cli 1
 
     >
 
@@ -223,17 +223,17 @@ Open up the second terminal window and go to the `openthread` directory we
 have already set up. We can now start `wpantund` with a command like the
 following:
 
-    $ sudo /usr/local/sbin/wpantund -o Config:NCP:SocketPath "system:examples/posix/app/ncp/ot-ncp 2" -o SyslogMask " -info" -o Config:TUN:InterfaceName utun6
+    $ sudo /usr/local/sbin/wpantund -o Config:NCP:SocketPath "system:examples/apps/ncp/ot-ncp 2" -o SyslogMask " -info" -o Config:TUN:InterfaceName utun6
     Jun 10 13:38:28  wpantund[95251] <Notice>: Starting wpantund 0.07.00 (Jun 10 2016 13:15:23) . . .
     Jun 10 13:38:28  wpantund[95251] <Notice>:  SOURCE_VERSION = 0.07.00
     Jun 10 13:38:28  wpantund[95251] <Notice>:  BUILD_VERSION = 0.07.00-3-gc0ffa2a
     Jun 10 13:38:28  wpantund[95251] <Info>: Reading configuration from "/usr/local/etc/wpantund.conf" . . .
     Jun 10 13:38:28  wpantund[95251] <Notice>: Configuration file "/usr/local/etc/wpantund.conf" read.
-    Jun 10 13:38:28  wpantund[95251] <Info>: set-config-param: "Config:NCP:SocketPath" = "system:examples/posix/app/ncp/ot-ncp 2"
+    Jun 10 13:38:28  wpantund[95251] <Info>: set-config-param: "Config:NCP:SocketPath" = "system:examples/apps/ncp/ot-ncp 2"
     Jun 10 13:38:28  wpantund[95251] <Info>: set-config-param: "Daemon:SyslogMask" = " -info"
     Jun 10 13:38:28  wpantund[95401] <Info>: set-config-param: "Config:TUN:InterfaceName" = "utun6"
     Jun 10 13:38:28  wpantund[95251] <Notice>: Ready. Using DBUS bus ":1.17"
-    Jun 10 13:38:28  wpantund[95253] <Notice>: About to exec "examples/posix/app/ncp/ot-ncp 2"
+    Jun 10 13:38:28  wpantund[95253] <Notice>: About to exec "examples/apps/ncp/ot-ncp 2"
     Jun 10 13:38:28  wpantund[95251] <Notice>: Running as root without dropping privileges!
     Jun 10 13:38:28  wpantund[95251] <Notice>: State change: "uninitialized" -> "offline"
     Jun 10 13:38:28  wpantund[95251] <Notice>: NCP is running "OPENTHREAD/g0a65eca; Jun 10 2016 13:06:20"
