@@ -180,11 +180,13 @@ Let's go ahead and set up a new network with the following credentials:
 	Done
 	>
 
-Now we go ahead and attach:
+Now we go ahead and enable and start the thread network:
 
-    > start
+    > ifconfig up
     Done
-    >
+    > thread start
+    Done
+
 
 If we *immediately* try to check the state, we will notice that we are
 `detached`:
