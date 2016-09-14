@@ -165,6 +165,7 @@ Let's go ahead and set up a new network with the following credentials:
 
 * Network Name: `wpantund-test`
 * X-PAN-ID: `DEBA7AB1E5EAF00D`
+* PAN-ID: 1337
 * Channel: 14
 * Master Key: `00112233445566778899AABBCCDDEEFF`
 
@@ -173,6 +174,8 @@ Let's go ahead and set up a new network with the following credentials:
 	> networkname wpantund-test
 	Done
 	> extpanid DEBA7AB1E5EAF00D
+	Done
+	> panid 1234
 	Done
 	> channel 14
 	Done
