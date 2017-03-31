@@ -2,6 +2,7 @@ Welcome to the wpantund wiki!
 
 ## General Information ##
 
+* [Releases](Releases)
 * [Installing `wpantund`](https://github.com/openthread/wpantund/blob/master/INSTALL.md#wpantund-installation-guide)
 * [Tips for working with the `wpantund` codebase](https://github.com/openthread/wpantund/blob/master/HACKING.md#hacking-wpantund)
 * [Contributing to `wpantund`](https://github.com/openthread/wpantund/blob/master/CONTRIBUTING.md#contributing-to-wpantund)
