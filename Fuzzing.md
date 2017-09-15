@@ -23,7 +23,7 @@ Here are some simple steps for how to do fuzz testing with Docker:
     $ etc/run-in-docker.sh -i make -j8
 
     # Run the fuzzer continuously until you hit a problem.
-    $ etc/run-in-docker.sh -i src/wpantund/wpantund-fuzz -timeout=5 -max_len=1024 etc/fuzz-corpus/wpantund
+    $ etc/run-in-docker.sh -i src/wpantund/wpantund-fuzz -timeout=5 -max_len=1024 etc/fuzz-corpus/wpantund-fuzz
 
 ## Fuzzing without Docker ##
 
